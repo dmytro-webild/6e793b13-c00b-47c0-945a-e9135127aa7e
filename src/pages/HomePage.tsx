@@ -15,13 +15,13 @@ import ParticleYardStage from "@/components/kit/ParticleYardStage";
 import LoaderNotchSplit from "@/components/loaders/LoaderNotchSplit";
 
 const TUNNEL_SCREENS = [
-  "photo://minimalist luxury corporate gift box with gold ribbon on dark green table",
-  "photo://neatly folded cotton uniform shirts stacked cleanly in muted tones",
-  "photo://warm diwali festive gift hamper with brass diya and kraft box",
-  "photo://sustainable ceramic planter with small green sapling on linen table",
-  "photo://rolled organic cotton bath towels and linen gift set tied with twine",
-  "photo://corporate welcome kit notebook pen flask flat lay dark wood",
-  "photo://close up gold thread embroidery stitching on dark cotton fabric",
+  "https://img.b2bpic.net/free-photo/pink-invitations-with-birthday-supplies-marble-background_23-2148239154.jpg",
+  "https://img.b2bpic.net/free-photo/pile-winter-sweaters-wooden-chair_23-2147955909.jpg",
+  "https://img.b2bpic.net/free-photo/ramadan-concept-with-tea-spices_23-2147791863.jpg",
+  "https://img.b2bpic.net/free-photo/potted-plant-wooden-background_23-2148785055.jpg",
+  "https://img.b2bpic.net/free-photo/spa-towels-glass-dispensers-relax-style_169016-69499.jpg",
+  "https://img.b2bpic.net/free-photo/top-view-elegant-desk-composition_23-2148975838.jpg",
+  "https://img.b2bpic.net/free-photo/fabric-texture-background_1385-1383.jpg",
 ];
 
 const HERO_DIAL_ITEMS = [
@@ -143,8 +143,8 @@ export default function HomePage() {
                 "Linen and towel sets",
                 "Custom branding and packaging",
               ],
-              imageSrc: "photo://bespoke rigid corporate gift box wrapped with satin gold ribbon",
-              imageAlt: "Custom corporate gift box wrapped in a satin gold ribbon",
+              imageSrc: "https://img.b2bpic.net/free-photo/elegant-gift-flower-with-copy-space_23-2148231196.jpg",
+              imageAlt: "Elegant gift and flower with copy space",
               cta: {
                 text: "Inquire for Gifting",
                 href: "#contact",
@@ -161,8 +161,8 @@ export default function HomePage() {
                 "Quality checks before dispatch",
                 "Delivered to your gate",
               ],
-              imageSrc: "photo://tailored industrial cotton work shirts folded on clean workbench",
-              imageAlt: "Neatly folded cotton workwear uniform shirts on a clean table",
+              imageSrc: "https://img.b2bpic.net/free-photo/top-view-chef-attire_23-2151217181.jpg",
+              imageAlt: "Top view over chef attire",
               cta: {
                 text: "Inquire for Uniforms",
                 href: "#contact",
@@ -179,8 +179,8 @@ export default function HomePage() {
                 "Paired thoughtfully with seasonal and everyday orders",
                 "More campaigns added through the year",
               ],
-              imageSrc: "photo://terracotta and ceramic eco planters with green seedlings in sunlight",
-              imageAlt: "Sustainable ceramic planters holding young green seedlings",
+              imageSrc: "https://img.b2bpic.net/free-photo/three-potted-succulents-white-surface-blue-wall_9975-134633.jpg",
+              imageAlt: "Three Potted Succulents on White Surface and Blue Wall",
               cta: {
                 text: "Explore Causes",
                 href: "#for-tomorrow",
@@ -200,29 +200,29 @@ export default function HomePage() {
               label: "Festive",
               title: "Festival & Diwali Gifts",
               description: "Thoughtful festive hampers prepared and packed cleanly for your employees, leadership, and clients.",
-              imageSrc: "photo://warm luxury diwali corporate gift hamper box brass diya dark table",
-              imageAlt: "Warm Diwali corporate gift hamper box beside a brass diya",
+              imageSrc: "https://img.b2bpic.net/free-photo/buddha-figurine-still-life_23-2150514606.jpg",
+              imageAlt: "Buddha figurine still life",
             },
             {
               label: "Onboarding",
               title: "Joining Kits",
               description: "Welcome kits customized with your branding so every new member of your team feels valued on day one.",
-              imageSrc: "photo://minimalist corporate joining kit notebook bottle pen dark green flat lay",
-              imageAlt: "Corporate joining kit flat lay with notebook, pen, and flask",
+              imageSrc: "https://img.b2bpic.net/free-photo/blank-paper-notepad-pencils-tea-cup-diary-potted-plant-colored-background_23-2147979152.jpg",
+              imageAlt: "Blank paper; notepad; pencils; tea cup; diary and potted plant on colored background",
             },
             {
               label: "Appreciation",
               title: "Recognition & Client Gifts",
               description: "Considered gifts that mark team milestones and express quiet gratitude to the clients you work with.",
-              imageSrc: "photo://executive gift box with satin gold ribbon and textured kraft card",
-              imageAlt: "Executive corporate gift box finished with gold ribbon and card",
+              imageSrc: "https://img.b2bpic.net/free-photo/gift-box-decorated-with-ribbons-decorative-roses-knitted-items-original-gift-wrapping-valentine-s-day_169016-8655.jpg",
+              imageAlt: "Gift box decorated with ribbons and decorative roses on knitted items. Original gift wrapping for valentines day.",
             },
             {
               label: "Home & Linen",
               title: "Linen & Towel Sets",
               description: "Soft, useful linen and towel sets finished with clean packaging and custom branding for your company.",
-              imageSrc: "photo://neatly folded natural linen and cotton towel gift set ribbon",
-              imageAlt: "Neatly folded cotton towel and natural linen gift set",
+              imageSrc: "https://img.b2bpic.net/free-photo/spa-composition-with-towels-bath-bombs-sea-salt_169016-28695.jpg",
+              imageAlt: "Spa composition with towels bath bombs and sea salt",
             },
           ]}
         />
@@ -285,15 +285,15 @@ export default function HomePage() {
               title: "Sustainable Planters that plant trees",
               description: "For every 10 sustainable planters bought, we plant 1 tree through our plantation partners. On an order of 1,000 planters, 100 trees are planted.",
               note: "Built into the order · No campaign setup needed",
-              imageSrc: "photo://sustainable handmade planters with young green plants on wooden shelf",
-              imageAlt: "Sustainable planters arranged on a warm wooden shelf with small green plants",
+              imageSrc: "https://img.b2bpic.net/free-photo/cozy-hobby-growing-indoor-plants-home_185193-108757.jpg",
+              imageAlt: "Cozy hobby growing indoor plants at home",
             },
             {
               tag: "Campaign Example · Community",
               title: "Women's Day Gift Set & rural hygiene",
               description: "On Women's Day we create a gift set for women, paired with a campaign providing female hygiene products in rural areas and villages.",
               note: "Seasonal campaign · More follow through the year",
-              imageSrc: "photo://warm artisanal wellness gift box with dried flowers and cloth wrap",
+              imageSrc: "https://img.b2bpic.net/free-photo/spa-skin-care-items-wooden-box_169016-5046.jpg",
               imageAlt: "Thoughtful Women's Day gift box wrapped in soft cloth with botanical accents",
             },
           ]}
