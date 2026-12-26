@@ -2,295 +2,458 @@ import ScreenWellHero from "@/components/showcase/ScreenWellHero";
 import MirrorStage from "@/components/showcase/MirrorStage";
 import HeroWordmarkDial from "@/components/sections/hero/HeroWordmarkDial";
 import { buildGiftBoxModel } from "@/components/models/giftBoxGeometry";
+import TheIdeaSection from "@/components/sections/story/TheIdeaSection";
+import PricingTierCards from "@/components/sections/pricing/PricingTierCards";
 import FeaturesExpandCards from "@/components/sections/features/FeaturesExpandCards";
 import GalleryParticleYard from "@/components/sections/gallery/GalleryParticleYard";
+import ForTomorrowCauses from "@/components/sections/causes/ForTomorrowCauses";
 import CtaParticleDust from "@/components/sections/statement/CtaParticleDust";
-import PricingTierCards from "@/components/sections/pricing/PricingTierCards";
-import TestimonialParticleRoad from "@/components/sections/testimonial/TestimonialParticleRoad";
+import OrderProcessSection from "@/components/sections/process/OrderProcessSection";
+import FaqSection from "@/components/sections/faq/FaqSection";
 import ContactDarkFormCardTerminal from "@/components/sections/contact/ContactDarkFormCardTerminal";
 import ParticleYardStage from "@/components/kit/ParticleYardStage";
 import LoaderNotchSplit from "@/components/loaders/LoaderNotchSplit";
 
 const TUNNEL_SCREENS = [
-  "https://img.b2bpic.net/free-photo/top-view-set-christmas-presents_23-2148317977.jpg",
-  "https://img.b2bpic.net/free-photo/top-view-arrangement-natural-material-stationery_23-2148898234.jpg",
-  "https://img.b2bpic.net/free-photo/christmas-gift-box-wooden-background-with-small-presents-christmas-light-happy-winter-holidays_482257-17995.jpg",
-  "https://img.b2bpic.net/free-photo/beautifully-decorated-present-boxed-wooden-panel_23-2148102763.jpg",
-  "https://img.b2bpic.net/free-photo/white-paper-computer-keyboard-christmas-gift-cup-with-marshmallows_23-2147587096.jpg",
-  "https://img.b2bpic.net/free-photo/portrait-asian-female-engineer-wearing-uniform-saftey-helmet-standing-confident-cheerful-automation-robot-arm-machine-factory-background_609648-145.jpg",
-  "https://img.b2bpic.net/free-photo/packaging-concept_23-2147788403.jpg",
+  "photo://minimalist luxury corporate gift box with gold ribbon on dark green table",
+  "photo://neatly folded cotton uniform shirts stacked cleanly in muted tones",
+  "photo://warm diwali festive gift hamper with brass diya and kraft box",
+  "photo://sustainable ceramic planter with small green sapling on linen table",
+  "photo://rolled organic cotton bath towels and linen gift set tied with twine",
+  "photo://corporate welcome kit notebook pen flask flat lay dark wood",
+  "photo://close up gold thread embroidery stitching on dark cotton fabric",
 ];
 
-const DIAL_ITEMS = [
-  { name: "Festival Gifts" },
-  { name: "Welcome Kits" },
-  { name: "Milestone Awards" },
-  { name: "Custom Hampers" },
+const HERO_DIAL_ITEMS = [
+  { name: "Corporate Gifting" },
+  { name: "The Uniform Co." },
+  { name: "For Tomorrow" },
+  { name: "One Team to Your Gate" },
 ];
-
-const buildGiftBox = () => buildGiftBoxModel();
 
 export default function HomePage() {
   return (
     <>
-      <ParticleYardStage
-        introDelay={2.1}
-        variant="abstract"
-      />
+      <ParticleYardStage />
+      <LoaderNotchSplit brand="Tohfaa" />
 
-      <LoaderNotchSplit
-        brand="Tohfaa"
-      />
-
-      <div id="home" data-webild-section="ScreenWellHero" data-webild-section-id="ScreenWellHero-1" data-section="home" data-scene>
+      <div id="home" data-section="hero">
         <ScreenWellHero
           screens={TUNNEL_SCREENS}
-          label="Gifting & Uniforms"
+          label="Vadodara, Gujarat · Across India"
           title="For your people. For tomorrow."
-          description="Tohfaa simplifies corporate gifting and uniforms with one thoughtful partner, delivering quality that shows your team they truly matter."
+          description="Thoughtful solutions for a better tomorrow. One team for corporate gifting, uniforms, and cause-driven products — from inquiry to your gate."
           primaryButton={{
-            text: "Get a Quote",
-            href: "#contact"
+            text: "Request a Quote",
+            href: "#contact",
           }}
           secondaryButton={{
-            text: "Explore Offerings",
-            href: "#platform"
+            text: "See What We Offer",
+            href: "#offerings",
           }}
-          length={2.8}
+          ariaLabel="Tohfaa corporate gifting, uniforms, and For Tomorrow showcase"
         />
       </div>
 
-      <div id="mirror-stage" data-webild-section="MirrorStage" data-webild-section-id="MirrorStage-1" data-section="mirror-stage" data-scene>
+      <div id="mirror-stage" data-section="mirror-stage">
         <MirrorStage
-          buildModel={buildGiftBox}
-          label="Corporate Gifting"
+          buildModel={buildGiftBoxModel}
+          label='Tohfaa means "gift"'
           title="Tohfaa"
-          glow="#abff02"
-          ariaLabel="3D corporate gift box turning above a glossy floor"
+          glow="#c9a45c"
+          ariaLabel="Turning 3D emerald and gold Tohfaa gift box reflecting on a glossy floor"
         />
       </div>
 
-      <div id="wordmark-dial" data-webild-section="HeroWordmarkDial" data-webild-section-id="HeroWordmarkDial-1" data-section="wordmark-dial" data-scene>
+      <div id="wordmark-dial" data-section="wordmark-dial">
         <HeroWordmarkDial
           title="Tohfaa"
-          colorLabel="Offerings"
-          items={DIAL_ITEMS}
-          introDelay={0}
-          ariaLabel="Tohfaa 3D corporate gift box in front of giant name"
+          colorLabel="One Team · Three Pillars"
+          modelLabel="Emerald & Satin Gold"
+          items={HERO_DIAL_ITEMS}
+          ariaLabel="Floating 3D Tohfaa gift box in front of brand dial"
         />
       </div>
 
-      <div id="platform" data-webild-section="FeaturesExpandCards" data-webild-section-id="FeaturesExpandCards-1" data-section="platform" data-gallery>
-        <FeaturesExpandCards
-          label="Corporate Gifting"
-          title="Gifts that show respect"
-          description="We source, brand, and deliver curated gift sets for employees and partners."
-          items={[
-            {
-              label: "Festive",
-              title: "Festival Gifts",
-              description: "Curated celebration hampers and luxury festive sets delivered directly to your employees across India.",
-              imageSrc: "https://img.b2bpic.net/free-photo/top-view-set-christmas-presents_23-2148317977.jpg",
-              imageAlt: "Top view set of christmas presents",
-              cta: {
-                text: "Inquire Now",
-                href: "#contact"
-              }
-            },
-            {
-              label: "Onboarding",
-              title: "Welcome Kits",
-              description: "Custom branded joining kits with office essentials to give new hires a warm welcome on day one.",
-              imageSrc: "https://img.b2bpic.net/free-photo/top-view-arrangement-natural-material-stationery_23-2148898234.jpg",
-              imageAlt: "Top view arrangement of natural material stationery",
-              cta: {
-                text: "Inquire Now",
-                href: "#contact"
-              }
-            },
-            {
-              label: "Recognition",
-              title: "Milestone Awards",
-              description: "High-quality awards and personalized keepsakes that celebrate years of service and dedication.",
-              imageSrc: "https://img.b2bpic.net/free-photo/christmas-gift-box-wooden-background-with-small-presents-christmas-light-happy-winter-holidays_482257-17995.jpg",
-              imageAlt: "Christmas gift box on wooden background with small presents and Christmas light. Happy winter holidays.",
-              cta: {
-                text: "Inquire Now",
-                href: "#contact"
-              }
-            },
-            {
-              label: "Executive",
-              title: "Custom Hampers",
-              description: "Premium bespoke executive gifts and corporate hampers tailored for key client appreciation.",
-              imageSrc: "https://img.b2bpic.net/free-photo/beautifully-decorated-present-boxed-wooden-panel_23-2148102763.jpg",
-              imageAlt: "Beautifully decorated present boxed on wooden panel",
-              cta: {
-                text: "Inquire Now",
-                href: "#contact"
-              }
-            }
+      <div id="story" data-section="story">
+        <TheIdeaSection
+          label="The Idea"
+          title="One team, not several suppliers"
+          paragraphs={[
+            "Companies buy gifts, joining kits, and uniforms from many vendors — and the HR or purchase manager ends up carrying it all. Tohfaa lets you look after your people in one place.",
+            "We are a founder-led company in Vadodara, Gujarat, serving businesses across India. From inquiry and written quote to sourcing, quality checks, packing, and delivery to your gate, one team handles the whole job.",
+            "What a company gives and asks its team to wear says how it values them. Every order with us also carries a cause that gives back.",
           ]}
-        />
-      </div>
-
-      <div id="work" data-webild-section="GalleryParticleYard" data-webild-section-id="GalleryParticleYard-1" data-section="work">
-        <GalleryParticleYard
-          label="Impact & reach"
-          title="Delivering care at scale across India"
-          description="From custom gift boxes to industrial uniforms, we handle end-to-end sourcing, quality control, and gate delivery for your workforce."
-          items={[
+          beliefsTitle="What We Believe"
+          beliefs={[
             {
-              value: 100,
-              suffix: "%",
-              label: "Campaign-linked orders"
+              title: "People come first.",
+              description: "Gifts and uniforms are meant for the people who keep your business moving.",
             },
             {
-              value: 1,
-              label: "Single point of contact"
+              title: "Details are respect.",
+              description: "Fabric, stitching, wrapping, and matching batches show care without noise.",
             },
             {
-              value: 50,
-              prefix: "+",
-              suffix: "k",
-              label: "Uniforms delivered"
+              title: "Dependable, not impressive.",
+              description: "Clear quotes, careful checks, and steady follow-through matter more than show.",
             },
             {
-              value: 28,
-              suffix: " states",
-              label: "Pan-India gate delivery"
-            }
+              title: "Business can leave something behind.",
+              description: "Every order carries a cause built into the product itself.",
+            },
+            {
+              title: "Honesty over hype.",
+              description: "Plain words, realistic commitments, and everything confirmed in writing.",
+            },
           ]}
+          audienceLabel="Who We Reach"
+          audience={[
+            "HR & admin teams",
+            "Purchase managers",
+            "Plant managers",
+            "Founders",
+            "CSR leads",
+          ]}
+          sectorsLabel="Sectors We Serve"
+          sectors={[
+            "Manufacturing",
+            "Pharma & healthcare",
+            "Education",
+            "Offices",
+          ]}
+          sectorsNote="We already supply pharmaceutical and healthcare companies across Gujarat and deliver to business gates across India."
         />
       </div>
 
-      <div id="cta-particle-dust-1" data-webild-section="CtaParticleDust" data-webild-section-id="CtaParticleDust-1" data-section="cta-particle-dust-1">
-        <CtaParticleDust
-          title="Uniforms your team will be proud to wear"
-          primaryCta={{
-            text: "Request a Quote",
-            href: "#contact"
-          }}
-          secondaryCta={{
-            text: "See Offerings",
-            href: "#platform"
-          }}
-        />
-      </div>
-
-      <div id="pricing" data-webild-section="PricingTierCards" data-webild-section-id="PricingTierCards-1" data-section="pricing" data-gallery>
+      <div id="offerings" data-section="offerings">
         <PricingTierCards
-          title="Turnkey Gifting and Uniform Solutions for Businesses"
+          label="What We Offer"
+          title="Three pillars under one roof"
+          description="Corporate gifting, industrial and corporate uniforms, and products carrying causes we create ourselves — managed end to end by one team."
           items={[
             {
-              label: "Gifting",
-              title: "Corporate Gift Bundles",
-              description: "Thoughtful onboarding kits, festival hampers, and custom branded merchandise delivered door-to-door.",
-              price: "Custom",
-              period: "per order",
+              label: "Corporate Gifting",
+              title: "Tohfaa",
+              description: "Corporate gifting designed with care and branded for your team and clients.",
               features: [
-                "Custom branding and design",
-                "Eco-friendly packaging options",
-                "End-to-end doorstep delivery",
-                "Linked social cause impact"
+                "Festival and Diwali gifts",
+                "Employee joining kits",
+                "Recognition and client gifts",
+                "Linen and towel sets",
+                "Custom branding and packaging",
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/white-paper-computer-keyboard-christmas-gift-cup-with-marshmallows_23-2147587096.jpg",
-              imageAlt: "White paper, computer keyboard, christmas gift and cup with marshmallows",
+              imageSrc: "photo://bespoke rigid corporate gift box wrapped with satin gold ribbon",
+              imageAlt: "Custom corporate gift box wrapped in a satin gold ribbon",
               cta: {
-                text: "Request quote",
-                href: "#contact"
-              }
+                text: "Inquire for Gifting",
+                href: "#contact",
+              },
             },
             {
               label: "Uniforms",
-              title: "Industrial & Office Wear",
-              description: "Durable high-visibility safety wear, factory coveralls, and tailored corporate attire engineered for comfort.",
-              price: "Custom",
-              period: "per order",
+              title: "The Uniform Co. by Tohfaa",
+              description: "Industrial and corporate uniforms built around your team's daily work.",
               features: [
-                "Industrial grade textiles",
-                "Custom embroidery and badges",
-                "Consistent size fitting",
-                "Bulk delivery to gate"
+                "Your chosen fabric, fit, and colours",
+                "Custom embroidery or printing",
+                "Repeat batches that match",
+                "Quality checks before dispatch",
+                "Delivered to your gate",
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-asian-female-engineer-wearing-uniform-saftey-helmet-standing-confident-cheerful-automation-robot-arm-machine-factory-background_609648-145.jpg",
-              imageAlt: "Portrait of asian female engineer wearing uniform and saftey helmet standing confident and cheerful next to automation robot arm machine in factory background",
+              imageSrc: "photo://tailored industrial cotton work shirts folded on clean workbench",
+              imageAlt: "Neatly folded cotton workwear uniform shirts on a clean table",
               cta: {
-                text: "Request quote",
-                href: "#contact"
-              }
+                text: "Inquire for Uniforms",
+                href: "#contact",
+              },
             },
             {
-              label: "Complete Care",
-              title: "Gifting & Uniform Combo",
-              description: "Single-vendor management for all workforce apparel, seasonal gifts, and community cause campaigns.",
-              price: "Custom",
-              period: "annual partner",
+              label: "Cause-Driven Products",
+              title: "For Tomorrow by Tohfaa",
+              description: "Cause-driven products carrying campaigns we design ourselves.",
               features: [
-                "Dedicated account manager",
-                "Unified procurement invoice",
-                "Integrated cause contribution",
-                "Priority production queues"
+                "Trees, clean water, community, and animal welfare",
+                "Campaigns created and built by Tohfaa",
+                "No campaign design required from your team",
+                "Paired thoughtfully with seasonal and everyday orders",
+                "More campaigns added through the year",
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/packaging-concept_23-2147788403.jpg",
-              imageAlt: "Packaging concept",
+              imageSrc: "photo://terracotta and ceramic eco planters with green seedlings in sunlight",
+              imageAlt: "Sustainable ceramic planters holding young green seedlings",
               cta: {
-                text: "Request quote",
-                href: "#contact"
-              }
-            }
+                text: "Explore Causes",
+                href: "#for-tomorrow",
+              },
+            },
           ]}
         />
       </div>
 
-      <div id="testimonial-particle-road-1" data-webild-section="TestimonialParticleRoad" data-webild-section-id="TestimonialParticleRoad-1" data-section="testimonial-particle-road-1">
-        <TestimonialParticleRoad
-          label="Client Feedback"
-          quote="Tohfaa made our employee gifting effortless with clear updates and outstanding bulk quality."
-          name="Priya S."
-          role="HR Manager"
-          company="Vadodara Tech Hub"
-          avatarSrc="https://img.b2bpic.net/free-photo/smiling-woman-black-blazer-portrait_23-2152009548.jpg"
+      <div id="gifting" data-section="gifting">
+        <FeaturesExpandCards
+          label="Tohfaa · Corporate Gifting"
+          title="Gifts your team will remember"
+          description="Practical, thoughtful gifts packed and branded with care — delivered straight to your gate across India."
+          items={[
+            {
+              label: "Festive",
+              title: "Festival & Diwali Gifts",
+              description: "Thoughtful festive hampers prepared and packed cleanly for your employees, leadership, and clients.",
+              imageSrc: "photo://warm luxury diwali corporate gift hamper box brass diya dark table",
+              imageAlt: "Warm Diwali corporate gift hamper box beside a brass diya",
+            },
+            {
+              label: "Onboarding",
+              title: "Joining Kits",
+              description: "Welcome kits customized with your branding so every new member of your team feels valued on day one.",
+              imageSrc: "photo://minimalist corporate joining kit notebook bottle pen dark green flat lay",
+              imageAlt: "Corporate joining kit flat lay with notebook, pen, and flask",
+            },
+            {
+              label: "Appreciation",
+              title: "Recognition & Client Gifts",
+              description: "Considered gifts that mark team milestones and express quiet gratitude to the clients you work with.",
+              imageSrc: "photo://executive gift box with satin gold ribbon and textured kraft card",
+              imageAlt: "Executive corporate gift box finished with gold ribbon and card",
+            },
+            {
+              label: "Home & Linen",
+              title: "Linen & Towel Sets",
+              description: "Soft, useful linen and towel sets finished with clean packaging and custom branding for your company.",
+              imageSrc: "photo://neatly folded natural linen and cotton towel gift set ribbon",
+              imageAlt: "Neatly folded cotton towel and natural linen gift set",
+            },
+          ]}
         />
       </div>
 
-      <div id="contact" data-webild-section="ContactDarkFormCardTerminal" data-webild-section-id="ContactDarkFormCardTerminal-1" data-section="contact">
+      <div id="for-tomorrow" data-section="for-tomorrow">
+        <GalleryParticleYard
+          label="For Tomorrow by Tohfaa"
+          title="Every order carries a cause we build ourselves"
+          description="We create the campaigns around trees, clean water, community, and animal welfare and build them into our products. Your team does not need to design a campaign. Here is how our sustainable planter campaign works:"
+          items={[
+            {
+              value: 10,
+              suffix: " planters",
+              label: "For every 10 sustainable planters ordered",
+            },
+            {
+              value: 1,
+              suffix: " tree",
+              label: "We plant 1 tree through plantation partners",
+            },
+            {
+              value: 1000,
+              suffix: " planters",
+              label: "Example order of 1,000 sustainable planters",
+            },
+            {
+              value: 100,
+              suffix: " trees",
+              label: "100 trees planted as part of that order",
+            },
+          ]}
+        />
+        <ForTomorrowCauses
+          causes={[
+            {
+              icon: "trees",
+              title: "Trees",
+              description: "Planting trees through plantation partners linked directly to sustainable planter orders.",
+            },
+            {
+              icon: "water",
+              title: "Clean water",
+              description: "Campaigns focused on supporting access to clean water built into selected product ranges.",
+            },
+            {
+              icon: "community",
+              title: "Community",
+              description: "Thoughtful seasonal campaigns supporting practical everyday needs in rural areas and villages.",
+            },
+            {
+              icon: "animals",
+              title: "Animal welfare",
+              description: "Care-led initiatives supporting animal welfare as part of our year-round campaign calendar.",
+            },
+          ]}
+          campaigns={[
+            {
+              tag: "Campaign Example · Trees",
+              title: "Sustainable Planters that plant trees",
+              description: "For every 10 sustainable planters bought, we plant 1 tree through our plantation partners. On an order of 1,000 planters, 100 trees are planted.",
+              note: "Built into the order · No campaign setup needed",
+              imageSrc: "photo://sustainable handmade planters with young green plants on wooden shelf",
+              imageAlt: "Sustainable planters arranged on a warm wooden shelf with small green plants",
+            },
+            {
+              tag: "Campaign Example · Community",
+              title: "Women's Day Gift Set & rural hygiene",
+              description: "On Women's Day we create a gift set for women, paired with a campaign providing female hygiene products in rural areas and villages.",
+              note: "Seasonal campaign · More follow through the year",
+              imageSrc: "photo://warm artisanal wellness gift box with dried flowers and cloth wrap",
+              imageAlt: "Thoughtful Women's Day gift box wrapped in soft cloth with botanical accents",
+            },
+          ]}
+          footerNote="For Tomorrow campaigns are created and run by Tohfaa — you simply choose the products that fit your team, and the cause travels with the order."
+        />
+      </div>
+
+      <div id="uniforms" data-section="uniforms">
+        <CtaParticleDust
+          label="The Uniform Co. by Tohfaa"
+          title="Uniforms built for the work your team does"
+          description="Industrial and corporate uniforms made in your fabric, fit, and colours — with embroidery or printing, and repeat batches that match."
+          primaryCta={{
+            text: "Request a Uniform Quote",
+            href: "#contact",
+          }}
+          secondaryCta={{
+            text: "See How Orders Work",
+            href: "#process",
+          }}
+        />
+      </div>
+
+      <div id="process" data-section="process">
+        <OrderProcessSection
+          label="How An Order Works"
+          title="Simple, steady, and handled in one place"
+          description="Four plain steps from your first message to delivery at your gate — with repeat batches kept consistent."
+          steps={[
+            {
+              title: "Send an inquiry",
+              description: "Write to us through the form, call, or send a message on WhatsApp at +91 63548 50436.",
+            },
+            {
+              title: "Clear written quote",
+              description: "We share a plain written quote covering your requirement, branding, and order-specific terms.",
+            },
+            {
+              title: "Make & check quality",
+              description: "We source, produce, finish with your branding, inspect quality, and pack every item carefully.",
+            },
+            {
+              title: "Deliver to your gate",
+              description: "Your order arrives at your gate across India. When you need repeat orders, we handle those too.",
+            },
+          ]}
+          closingNote="From inquiry to your gate, you deal with one dependable team — not a chain of separate suppliers."
+          primaryCta={{
+            text: "Start an Inquiry",
+            href: "#contact",
+          }}
+        />
+      </div>
+
+      <div id="faq" data-section="faq">
+        <FaqSection
+          label="Honest Answers"
+          title="Questions you may have"
+          description="Anything that depends on your specific order — timelines, quantities, samples, or pricing — is confirmed honestly in your written quote."
+          items={[
+            {
+              question: "Where is Tohfaa based and where do you deliver?",
+              answer: "Tohfaa is a founder-led company based in Vadodara, Gujarat. We supply pharmaceutical and healthcare companies across Gujarat and deliver to business gates across India.",
+            },
+            {
+              question: "What do you handle on an order?",
+              answer: "We handle the whole job: inquiry, written quote, sourcing, quality checks, packing, and delivery to your gate — plus repeat orders when your team needs more.",
+            },
+            {
+              question: "What is your minimum order quantity?",
+              answer: "Minimum quantities depend on the product, fabric, branding, and packaging you choose. Share your approximate quantity and we will confirm what applies in your written quote.",
+            },
+            {
+              question: "How long does delivery take?",
+              answer: "Timelines depend on the items, customization, and quantity of your order. We confirm realistic delivery dates in your written quote before production begins.",
+            },
+            {
+              question: "Can we request samples before placing a full order?",
+              answer: "Sample availability depends on the specific gift or uniform item. Mention it in your inquiry and we will confirm what is available in your written quote.",
+            },
+            {
+              question: "How do repeat uniform batches stay consistent?",
+              answer: "We keep note of your fabric, fit, colours, and embroidery or printing details so repeat batches match your earlier uniform orders.",
+            },
+            {
+              question: "Do you supply FR (flame-resistant) workwear?",
+              answer: "No. The Uniform Co. by Tohfaa supplies industrial and corporate uniforms, not FR workwear.",
+            },
+            {
+              question: "Do we need to design a campaign for For Tomorrow?",
+              answer: "No. We create the campaigns ourselves across trees, clean water, community, and animal welfare, and build them directly into our products.",
+            },
+            {
+              question: "How is pricing shared?",
+              answer: "Every order receives a clear written quote tailored to your chosen products, branding, quantity, and delivery city.",
+            },
+          ]}
+        />
+      </div>
+
+      <div id="contact" data-section="contact">
         <ContactDarkFormCardTerminal
-          label="Inquiry"
-          title="Let us take care of your corporate needs."
-          description="Share your bulk gifting or industrial uniform requirements for a detailed quote."
+          label="Get In Touch"
+          title="Tell us what your team needs"
+          description="Send a short note below, call, or message us on WhatsApp. We will reply with a clear written quote tailored to your requirement."
+          contactDetails={[
+            {
+              label: "Phone & WhatsApp",
+              value: "+91 63548 50436",
+              href: "https://wa.me/916354850436",
+            },
+            {
+              label: "Email",
+              value: "ark@tohfaa.co.in",
+              href: "mailto:ark@tohfaa.co.in",
+            },
+            {
+              label: "Website",
+              value: "tohfaa.co.in",
+              href: "https://tohfaa.co.in",
+            },
+            {
+              label: "Location",
+              value: "Vadodara, Gujarat",
+            },
+          ]}
           itemsTitle="What happens next"
           items={[
-            "Detailed quote and sample selection",
-            "Quality check and custom branding",
-            "Direct delivery to your site gate"
+            "We read your requirement and reach out if we need any detail clarified",
+            "You receive a clear written quote for your order",
+            "Once approved, we make it, check quality, and deliver to your gate",
           ]}
-          note="Direct founder-led order support"
-          topics={[
-            "Corporate gifting",
-            "Industrial uniforms",
-            "Gifting and uniforms"
-          ]}
-          submitText="Contact Tohfaa Team"
+          note="Founder-led · Vadodara, Gujarat"
+          needOptions={["Gifting", "Uniforms", "Both"]}
           labels={{
-            name: "Your name *",
-            role: "City",
-            phone: "Phone or WhatsApp number *",
-            email: "Email address",
-            company: "Company name *",
-            topic: "What do you need? *"
+            name: "Name",
+            company: "Company",
+            role: "Role",
+            phone: "Phone or WhatsApp",
+            email: "Email",
+            city: "City",
+            need: "Need",
+            quantity: "Quantity",
+            message: "Message",
           }}
           placeholders={{
-            name: "Enter your full name",
-            role: "e.g. Vadodara, Mumbai",
-            phone: "+91 98765 43210",
-            email: "name@company.com",
+            name: "Your full name",
             company: "Your company name",
-            topic: "Select gifting, uniforms, or both"
+            role: "HR, Purchase, Plant Manager, Founder...",
+            phone: "+91 ...",
+            email: "name@company.com",
+            city: "Your city",
+            need: "Select gifting, uniforms, or both",
+            quantity: "Approximate quantity",
+            message: "Occasion, uniform fabric or fit notes, or anything else helpful",
           }}
-          successText="Thank you! Our team will reach out with a detailed quote within 24 hours."
+          submitText="Send Inquiry"
+          successText="Thank you for writing to Tohfaa. We have received your inquiry and will reply with a clear written quote. To speak sooner, call or message us on WhatsApp at +91 63548 50436."
           sendingText="Sending inquiry..."
-          errorText="Submission failed. Please try again or WhatsApp us."
+          errorText="Not sent — please try again or WhatsApp +91 63548 50436."
         />
       </div>
     </>

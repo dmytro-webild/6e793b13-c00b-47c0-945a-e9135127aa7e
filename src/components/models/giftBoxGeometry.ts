@@ -105,50 +105,50 @@ export function buildGiftBoxModel() {
 
   const boxMat = new THREE.MeshPhysicalMaterial({
     name: "box",
-    color: new THREE.Color("#1b5c58"),
+    color: new THREE.Color("#184a3c"),
     metalness: 0.14,
     roughness: 0.44,
     clearcoat: 0.2,
     clearcoatRoughness: 0.48,
     sheen: 0.45,
-    sheenColor: new THREE.Color("#4ea59e"),
+    sheenColor: new THREE.Color("#4f9179"),
     sheenRoughness: 0.55,
   });
 
   const lidMat = new THREE.MeshPhysicalMaterial({
     name: "lid",
-    color: new THREE.Color("#216b66"),
+    color: new THREE.Color("#1f5a49"),
     metalness: 0.16,
     roughness: 0.4,
     clearcoat: 0.24,
     clearcoatRoughness: 0.42,
     sheen: 0.5,
-    sheenColor: new THREE.Color("#5cb8b0"),
+    sheenColor: new THREE.Color("#63a68d"),
     sheenRoughness: 0.5,
   });
 
   const seamMat = new THREE.MeshStandardMaterial({
     name: "seam",
-    color: new THREE.Color("#0d2c2b"),
+    color: new THREE.Color("#0d2820"),
     metalness: 0.65,
     roughness: 0.26,
   });
 
   const ribbonMat = new THREE.MeshPhysicalMaterial({
     name: "ribbon",
-    color: new THREE.Color("#9fe815"),
-    metalness: 0.48,
+    color: new THREE.Color("#c9a45c"),
+    metalness: 0.58,
     roughness: 0.22,
-    clearcoat: 0.65,
+    clearcoat: 0.68,
     clearcoatRoughness: 0.16,
     sheen: 0.9,
-    sheenColor: new THREE.Color("#dcff85"),
+    sheenColor: new THREE.Color("#f0d79c"),
     sheenRoughness: 0.32,
   });
 
   const pinMat = new THREE.MeshStandardMaterial({
     name: "accent-pin",
-    color: new THREE.Color("#e8f0ef"),
+    color: new THREE.Color("#f2efe8"),
     metalness: 0.92,
     roughness: 0.18,
   });

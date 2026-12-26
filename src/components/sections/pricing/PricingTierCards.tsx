@@ -22,7 +22,9 @@ type Tier = {
 };
 
 type PricingTierCardsProps = {
+  label?: string;
   title: string;
+  description?: string;
   items: Tier[];
   ariaLabel?: string;
   className?: string;
@@ -30,7 +32,7 @@ type PricingTierCardsProps = {
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
-const PricingTierCards = ({ title, items, ariaLabel, className }: PricingTierCardsProps) => {
+const PricingTierCards = ({ label, title, description, items, ariaLabel, className }: PricingTierCardsProps) => {
   const reduce = useReducedMotion();
   const { slow, ease, distance } = useKitMotion();
   const count = items.length;
@@ -40,10 +42,22 @@ const PricingTierCards = ({ title, items, ariaLabel, className }: PricingTierCar
   return (
     <section aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
       <div className="mx-auto w-[var(--container)]">
-        <TerminalTitleSweep
-          text={title}
-          className="mx-auto max-w-[16em] text-balance text-center text-[length:var(--text-h1)] leading-[1] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
-        />
+        <div className="mx-auto flex max-w-[58rem] flex-col items-center text-center">
+          {label && (
+            <p className="mb-[clamp(0.75rem,1.4vw,1.25rem)] font-mono text-[length:var(--text-label)] font-semibold uppercase leading-[1.3] tracking-[var(--label-tracking)] text-accent">
+              {label}
+            </p>
+          )}
+          <TerminalTitleSweep
+            text={title}
+            className="max-w-[16em] text-balance text-center text-[length:var(--text-h1)] leading-[1] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
+          />
+          {description && (
+            <p className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[42rem] text-pretty text-center text-[length:var(--text-body)] leading-[1.45] tracking-[0.02em] text-muted-foreground">
+              {description}
+            </p>
+          )}
+        </div>
         <ul className={cn("mt-[clamp(3rem,6vw,5rem)] grid gap-[var(--gap)]", cols)}>
           {items.map((tier, index) => (
             <motion.li

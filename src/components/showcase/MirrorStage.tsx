@@ -101,7 +101,7 @@ const MirrorStage = ({
   buildModel,
   label,
   title,
-  glow = "#abff02",
+  glow = "#c9a45c",
   angle = -18,
   tilt = 12,
   swing = 34,
