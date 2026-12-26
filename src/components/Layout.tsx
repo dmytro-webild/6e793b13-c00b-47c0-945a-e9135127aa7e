@@ -9,30 +9,20 @@ export default function Layout() {
         <NavbarGlassPlate
           brand="Tohfaa"
           navItems={[
-            {
-              name: "Corporate Gifts",
-              href: "#platform"
-            },
-            {
-              name: "Uniforms",
-              href: "#cta-particle-dust-1"
-            },
-            {
-              name: "Why Tohfaa",
-              href: "#work"
-            },
-            {
-              name: "Contact Us",
-              href: "#contact"
-            }
+            { name: "Offerings", href: "#offerings" },
+            { name: "Gifting", href: "#gifting" },
+            { name: "For Tomorrow", href: "#for-tomorrow" },
+            { name: "Uniforms", href: "#uniforms" },
+            { name: "How It Works", href: "#process" },
+            { name: "FAQ", href: "#faq" },
           ]}
           primaryButton={{
-            text: "Request Quote",
-            href: "#contact"
+            text: "Get a Quote",
+            href: "#contact",
           }}
           secondaryButton={{
-            text: "Explore Solutions",
-            href: "#platform"
+            text: "WhatsApp",
+            href: "https://wa.me/916354850436",
           }}
         />
       </header>
@@ -41,56 +31,43 @@ export default function Layout() {
       </main>
       <footer data-webild-section="Footer" data-section="footer">
         <FooterNotchReveal
-          brand="Tohfaa Gifting Solutions"
-          note="Thoughtful corporate gifting and custom industrial uniforms across India. For your people. For tomorrow."
+          brand="Tohfaa"
+          note="Thoughtful solutions for a better tomorrow. Based in Vadodara, Gujarat, serving businesses across India."
           columns={[
             {
               title: "Offerings",
               links: [
-                {
-                  text: "Corporate Gifting",
-                  href: "#platform"
-                },
-                {
-                  text: "Industrial Uniforms",
-                  href: "#cta-particle-dust-1"
-                },
-                {
-                  text: "Pricing & Packages",
-                  href: "#pricing"
-                }
-              ]
+                { text: "Corporate Gifting", href: "#gifting" },
+                { text: "The Uniform Co.", href: "#uniforms" },
+                { text: "For Tomorrow", href: "#for-tomorrow" },
+                { text: "All Offerings", href: "#offerings" },
+              ],
             },
             {
-              title: "Company",
+              title: "Explore",
               links: [
-                {
-                  text: "About Tohfaa",
-                  href: "#home"
-                },
-                {
-                  text: "Work Showcase",
-                  href: "#work"
-                },
-                {
-                  text: "Inquire Now",
-                  href: "#contact"
-                }
-              ]
-            }
+                { text: "Our Story & Beliefs", href: "#story" },
+                { text: "How It Works", href: "#process" },
+                { text: "FAQ", href: "#faq" },
+                { text: "Request a Quote", href: "#contact" },
+              ],
+            },
+            {
+              title: "Contact",
+              links: [
+                { text: "+91 63548 50436", href: "tel:+916354850436" },
+                { text: "WhatsApp Us", href: "https://wa.me/916354850436" },
+                { text: "ark@tohfaa.co.in", href: "mailto:ark@tohfaa.co.in" },
+                { text: "Vadodara, Gujarat", href: "#contact" },
+              ],
+            },
           ]}
           socials={[
-            {
-              text: "LinkedIn",
-              href: "#"
-            },
-            {
-              text: "WhatsApp",
-              href: "#"
-            }
+            { text: "tohfaa.co.in", href: "https://tohfaa.co.in" },
+            { text: "WhatsApp", href: "https://wa.me/916354850436" },
           ]}
-          copyright="© 2026 Tohfaa Gifting Solutions. All rights reserved."
-          legal="Privacy Policy, Terms of Service"
+          copyright="© 2026 Tohfaa. All rights reserved."
+          legal="Vadodara, Gujarat · Serving businesses across India"
         />
       </footer>
     </div>

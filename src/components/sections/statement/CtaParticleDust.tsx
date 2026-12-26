@@ -11,13 +11,14 @@ type Cta = { text: string; href: string };
 type CtaParticleDustProps = {
   label?: string;
   title?: string;
+  description?: string;
   primaryCta?: Cta;
   secondaryCta?: Cta;
   ariaLabel?: string;
   className?: string;
 };
 
-const CtaParticleDust = ({ label, title = "The future of your work starts today", primaryCta, secondaryCta, ariaLabel, className }: CtaParticleDustProps) => {
+const CtaParticleDust = ({ label, title = "The future of your work starts today", description, primaryCta, secondaryCta, ariaLabel, className }: CtaParticleDustProps) => {
   const reduce = useReducedMotion();
   const kit = useKitMotion();
   const longest = Math.max(7, ...title.split(/\s+/).map((w) => w.length));
@@ -25,7 +26,7 @@ const CtaParticleDust = ({ label, title = "The future of your work starts today"
   return (
     <section data-particle="close" aria-label={ariaLabel ?? title} className={cn("relative z-[1] flex min-h-[90svh] items-center text-deep-foreground", className)}>
       <div className="mx-auto flex w-[var(--container)] flex-col items-center py-[var(--section-space)] text-center [container-type:inline-size]">
-        {label && <p className="mb-[clamp(0.75rem,1.4vw,1.25rem)] text-[length:var(--text-body-lg)] leading-[1.3] text-[color-mix(in_srgb,var(--deep-foreground)_65%,var(--deep))]">{label}</p>}
+        {label && <p className="mb-[clamp(0.75rem,1.4vw,1.25rem)] font-mono text-[length:var(--text-label)] font-semibold uppercase leading-[1.3] tracking-[var(--label-tracking)] text-accent">{label}</p>}
         <TerminalTitleSweep
           text={title}
           from="color-mix(in srgb, var(--deep-foreground) 22%, var(--deep))"
@@ -33,6 +34,11 @@ const CtaParticleDust = ({ label, title = "The future of your work starts today"
           style={{ fontSize: `min(var(--text-h1), calc(150cqi / ${longest}))` }}
           className="max-w-[18ch] text-balance leading-[1] tracking-[-0.05em] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]"
         />
+        {description && (
+          <p className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[42rem] text-pretty text-[length:var(--text-body-lg)] leading-[1.45] text-[color-mix(in_srgb,var(--deep-foreground)_78%,var(--deep))]">
+            {description}
+          </p>
+        )}
         {(primaryCta || secondaryCta) && (
           <motion.div
             initial={reduce ? false : { opacity: 0, y: kit.distance }}
