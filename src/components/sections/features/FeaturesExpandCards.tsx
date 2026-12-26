@@ -5,6 +5,7 @@ import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
 import Media from "@/components/kit/Media";
+import DitherParticles from "@/components/showcase/DitherParticles";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -22,6 +23,7 @@ type FeaturesExpandCardsProps = {
   title: string;
   description?: string;
   items: Card[];
+  ditherIndex?: number;
   ariaLabel?: string;
   className?: string;
 };
@@ -29,7 +31,7 @@ type FeaturesExpandCardsProps = {
 const pad = (value: number) => String(value).padStart(2, "0");
 const DESKTOP = "(min-width: 880px)";
 
-const FeaturesExpandCards = ({ label, title, description, items, ariaLabel, className }: FeaturesExpandCardsProps) => {
+const FeaturesExpandCards = ({ label, title, description, items, ditherIndex = 0, ariaLabel, className }: FeaturesExpandCardsProps) => {
   const [active, setActive] = useState(0);
   const [desktop, setDesktop] = useState(() => typeof window !== "undefined" && window.matchMedia(DESKTOP).matches);
   const intent = useRef<number | undefined>(undefined);
@@ -115,17 +117,37 @@ const FeaturesExpandCards = ({ label, title, description, items, ariaLabel, clas
                       aria-hidden="true"
                       className={cn("absolute inset-0 -z-10 transition-opacity duration-700 ease-out", open ? "opacity-100" : "opacity-0")}
                     >
-                      <Media
-                        src={card.imageSrc}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
+                      {index === ditherIndex ? (
+                        <DitherParticles
+                          imageSrc={card.imageSrc}
+                          imageAlt={card.imageAlt ?? card.title}
+                          dotSize={3}
+                          dotColor="var(--foreground)"
+                          backgroundColor="var(--deep)"
+                          radius={0.28}
+                          wander
+                          className="size-full"
+                        />
+                      ) : (
+                        <Media
+                          src={card.imageSrc}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          className={cn(
+                            "size-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.19,1,0.22,1)]",
+                            open ? "scale-100" : "scale-110",
+                          )}
+                        />
+                      )}
+                      <div
                         className={cn(
-                          "size-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.19,1,0.22,1)]",
-                          open ? "scale-100" : "scale-110",
+                          "pointer-events-none absolute inset-0",
+                          index === ditherIndex
+                            ? "bg-[linear-gradient(180deg,color-mix(in_srgb,var(--background)_78%,transparent)_0%,color-mix(in_srgb,var(--background)_28%,transparent)_40%,transparent_72%,color-mix(in_srgb,var(--background)_45%,transparent)_100%)]"
+                            : "bg-[linear-gradient(180deg,black_0%,color-mix(in_srgb,black_55%,transparent)_42%,color-mix(in_srgb,black_15%,transparent)_70%,color-mix(in_srgb,black_60%,transparent)_100%)]",
                         )}
                       />
-                      <div className="absolute inset-0 bg-[linear-gradient(180deg,black_0%,color-mix(in_srgb,black_55%,transparent)_42%,color-mix(in_srgb,black_15%,transparent)_70%,color-mix(in_srgb,black_60%,transparent)_100%)]" />
                     </div>
                   )}
 

@@ -1,4 +1,7 @@
-import HeroParticleTruck from "@/components/sections/hero/HeroParticleTruck";
+import ScreenWellHero from "@/components/showcase/ScreenWellHero";
+import MirrorStage from "@/components/showcase/MirrorStage";
+import HeroWordmarkDial from "@/components/sections/hero/HeroWordmarkDial";
+import { buildGiftBoxModel } from "@/components/models/giftBoxGeometry";
 import FeaturesExpandCards from "@/components/sections/features/FeaturesExpandCards";
 import GalleryParticleYard from "@/components/sections/gallery/GalleryParticleYard";
 import CtaParticleDust from "@/components/sections/statement/CtaParticleDust";
@@ -7,6 +10,25 @@ import TestimonialParticleRoad from "@/components/sections/testimonial/Testimoni
 import ContactDarkFormCardTerminal from "@/components/sections/contact/ContactDarkFormCardTerminal";
 import ParticleYardStage from "@/components/kit/ParticleYardStage";
 import LoaderNotchSplit from "@/components/loaders/LoaderNotchSplit";
+
+const TUNNEL_SCREENS = [
+  "https://img.b2bpic.net/free-photo/top-view-set-christmas-presents_23-2148317977.jpg",
+  "https://img.b2bpic.net/free-photo/top-view-arrangement-natural-material-stationery_23-2148898234.jpg",
+  "https://img.b2bpic.net/free-photo/christmas-gift-box-wooden-background-with-small-presents-christmas-light-happy-winter-holidays_482257-17995.jpg",
+  "https://img.b2bpic.net/free-photo/beautifully-decorated-present-boxed-wooden-panel_23-2148102763.jpg",
+  "https://img.b2bpic.net/free-photo/white-paper-computer-keyboard-christmas-gift-cup-with-marshmallows_23-2147587096.jpg",
+  "https://img.b2bpic.net/free-photo/portrait-asian-female-engineer-wearing-uniform-saftey-helmet-standing-confident-cheerful-automation-robot-arm-machine-factory-background_609648-145.jpg",
+  "https://img.b2bpic.net/free-photo/packaging-concept_23-2147788403.jpg",
+];
+
+const DIAL_ITEMS = [
+  { name: "Festival Gifts" },
+  { name: "Welcome Kits" },
+  { name: "Milestone Awards" },
+  { name: "Custom Hampers" },
+];
+
+const buildGiftBox = () => buildGiftBoxModel();
 
 export default function HomePage() {
   return (
@@ -20,8 +42,9 @@ export default function HomePage() {
         brand="Tohfaa"
       />
 
-      <div id="home" data-webild-section="HeroParticleTruck" data-webild-section-id="HeroParticleTruck-1" data-section="home" data-scene>
-        <HeroParticleTruck
+      <div id="home" data-webild-section="ScreenWellHero" data-webild-section-id="ScreenWellHero-1" data-section="home" data-scene>
+        <ScreenWellHero
+          screens={TUNNEL_SCREENS}
           label="Gifting & Uniforms"
           title="For your people. For tomorrow."
           description="Tohfaa simplifies corporate gifting and uniforms with one thoughtful partner, delivering quality that shows your team they truly matter."
@@ -33,7 +56,27 @@ export default function HomePage() {
             text: "Explore Offerings",
             href: "#platform"
           }}
-          introDelay={2.1}
+          length={2.8}
+        />
+      </div>
+
+      <div id="mirror-stage" data-webild-section="MirrorStage" data-webild-section-id="MirrorStage-1" data-section="mirror-stage" data-scene>
+        <MirrorStage
+          buildModel={buildGiftBox}
+          label="Corporate Gifting"
+          title="Tohfaa"
+          glow="#abff02"
+          ariaLabel="3D corporate gift box turning above a glossy floor"
+        />
+      </div>
+
+      <div id="wordmark-dial" data-webild-section="HeroWordmarkDial" data-webild-section-id="HeroWordmarkDial-1" data-section="wordmark-dial" data-scene>
+        <HeroWordmarkDial
+          title="Tohfaa"
+          colorLabel="Offerings"
+          items={DIAL_ITEMS}
+          introDelay={0}
+          ariaLabel="Tohfaa 3D corporate gift box in front of giant name"
         />
       </div>
 
